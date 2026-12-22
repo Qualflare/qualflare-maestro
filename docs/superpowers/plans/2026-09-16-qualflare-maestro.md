@@ -68,7 +68,7 @@ Captures used throughout (already committed):
 
 - [ ] **Step 1: Create the module and copy the shared packages**
 
-Run from `/Users/ibrahim/Astrais/frameworks/qualflare-maestro`:
+Run from `~/Astrais/frameworks/qualflare-maestro`:
 
 ```bash
 cat > go.mod <<'EOF'
