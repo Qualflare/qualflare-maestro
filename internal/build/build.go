@@ -255,15 +255,23 @@ func detectPlatform(device string) string {
 	return ""
 }
 
-// launchOS is the launch's os. On Android, Maestro's device attribute is the AVD
-// name or the adb serial (a phone's serial, "emulator-5554", "localhost:5555"),
-// never an OS, and Maestro writes the Android version nowhere the reporter reads,
-// so an Android run says "Android". iOS and web keep the device's own text.
+// launchOS is the launch's os, from the resolved platform. Maestro's Android
+// device attribute is the AVD name or the adb serial (a phone's serial,
+// "emulator-5554", "localhost:5555"), never an OS, and Maestro writes the Android
+// version nowhere the reporter reads, so a platform of android says "Android".
+// Apple device text is "<model> - <runtime or version> - <UDID>" ("iPhone 17 -
+// iOS 26.5", a real iPhone's "iPhone 15 - 17.5") and is kept, as is web's. An AVD
+// name or an adb serial never contains " - " (AVD names allow no spaces), so a
+// platform of ios over such text is the fallback for an unrecognised device,
+// often an Android serial on the 2.6.x flat layout: "unknown", not the serial.
 // Only the launch's os: suite names and case ids keep osFromDevice, whose values
 // are history keys.
 func launchOS(platform, device string) string {
-	if platform == "android" {
+	switch {
+	case platform == "android":
 		return "Android"
+	case platform == "ios" && !strings.Contains(device, " - "):
+		return "unknown"
 	}
 	return osFromDevice(device)
 }
