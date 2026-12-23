@@ -1,0 +1,13 @@
+16:39:05.272 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:39:05.273 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:39:05.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:39:05.275 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:39:05.275 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.apple.Preferences" RUNNING
+16:39:06.132 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.apple.Preferences
+16:39:06.132 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.apple.Preferences app during launch
+16:39:08.091 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.apple.Preferences" COMPLETED
+16:39:08.092 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${LABEL}" is visible RUNNING
+16:39:29.042 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "General" is visible
+16:39:29.652 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:39:29.656 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:39:29.834 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${LABEL}" is visible FAILED
