@@ -208,6 +208,7 @@ func TestRead_PlatformComesFromTheManifest(t *testing.T) {
 	}{
 		{"maestro-2.10.0-android14", "android"},
 		{"maestro-2.10.0-ios26.5", "ios"},
+		{"maestro-2.14.0-ios27.2", "ios"},
 		// The 2.6.x flat layout writes no manifest, so there is nothing to read
 		// and -platform or the device string has to answer.
 		{"maestro-2.6.1-ios26.5", ""},
