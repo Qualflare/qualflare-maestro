@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Homebrew 7 warned "Calling `postflight` is deprecated" whenever it loaded the cask. The cask now
+  clears macOS's quarantine flag with `postflight_steps`, keeping the old `postflight` only for
+  Homebrew that has no `postflight_steps`, as the `qf` cask does. It changes at the next release.
+
 ## [0.1.2] - 2026-12-23
 
 ### Fixed
