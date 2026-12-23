@@ -581,6 +581,88 @@ func TestCollect_AndroidRunReportsAndroid(t *testing.T) {
 	}
 }
 
+// On Android, Maestro's device attribute is the AVD name or the adb serial
+// (avdName ?: connection.serial), never an OS, and Maestro writes the Android
+// version nowhere we can read. A run on an emulator Maestro reached over TCP
+// uploaded os "localhost:5555" (QF-136). The launch's os says Android instead,
+// and a single-device report carries the serial nowhere.
+func TestCollect_AndroidOSIsAndroidNotTheDeviceName(t *testing.T) {
+	for _, device := range []string{"qualflare_probe_api34", "localhost:5555", "emulator-5554", "R5CT30ABCDE", "192.168.1.20:5555"} {
+		in := load(t, android)
+		in.JUnit.Suites[0].Device = device
+		c := Collect(in).Report
+		if c.OS != "Android" {
+			t.Errorf("device %q: os = %q, want Android", device, c.OS)
+		}
+		data, err := json.Marshal(c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(data), device) {
+			t.Errorf("device %q: the report still carries it", device)
+		}
+	}
+}
+
+// The launch's os follows the resolved platform, however it was resolved. When
+// nothing says what the device is (2.6.x writes no manifest, and an adb serial
+// has no hint), the platform falls back to ios with a warning; an AVD name or a
+// serial is no OS, so os is "unknown" rather than the serial. A real iPhone also
+// lands on the fallback (its text has a bare version, no "iOS"), and keeps its
+// "<model> - <version>".
+func TestCollect_LaunchOSFollowsTheResolvedPlatform(t *testing.T) {
+	cases := []struct {
+		name, platformFlag, manifest, device, want string
+	}{
+		{"-platform android over an iOS device name", "android", "", "iPhone 17 - iOS 26.5 - AAAA", "Android"},
+		{"Android with no device attribute (--host/--port)", "", "android", "", "Android"},
+		{"iOS keeps its device text", "", "", "iPhone 17 - iOS 26.5 - AAAA", "iPhone 17 - iOS 26.5"},
+		{"a real iPhone's text (bare version, lands on the fallback) is kept", "", "", "iPhone 15 - 17.5 - 00008110-AAAA", "iPhone 15 - 17.5"},
+		{"undetected serial on the flat layout", "", "", "localhost:5555", "unknown"},
+		{"undetected AVD name on the flat layout", "", "", "Pixel_7_API_34", "unknown"},
+	}
+	for _, tc := range cases {
+		in := load(t, android)
+		in.Cfg.Platform = tc.platformFlag
+		in.Debug.Platform = tc.manifest
+		in.JUnit.Suites[0].Device = tc.device
+		c := Collect(in).Report
+		if c.OS != tc.want {
+			t.Errorf("%s: os = %q, want %q", tc.name, c.OS, tc.want)
+		}
+		if tc.device != "" && tc.want != osFromDevice(tc.device) {
+			data, err := json.Marshal(c)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.Contains(string(data), tc.device) {
+				t.Errorf("%s: the report still carries the device %q", tc.name, tc.device)
+			}
+		}
+	}
+}
+
+// Suite names and case ids are history keys: on a multi-device Android run they
+// keep the device name, exactly as before the launch's os became "Android".
+func TestCollect_AndroidMultiDeviceKeepsItsIDsAndNames(t *testing.T) {
+	in := load(t, android)
+	first := in.JUnit.Suites[0]
+	first.Device = "Pixel_7_API_34"
+	second := in.JUnit.Suites[0]
+	second.Device = "Pixel_9_API_36"
+	in.JUnit.Suites = []junit.Suite{first, second}
+	c := Collect(in).Report
+	if c.OS != "Android" {
+		t.Errorf("os = %q, want Android", c.OS)
+	}
+	if want := "Test Suite (Pixel_9_API_36)"; c.Suites[1].Name != want {
+		t.Errorf("suite name = %q, want %q", c.Suites[1].Name, want)
+	}
+	if id := c.Suites[1].Cases[0].ID; !strings.HasSuffix(id, "@Pixel_9_API_36") {
+		t.Errorf("id = %q, want the device suffix @Pixel_9_API_36", id)
+	}
+}
+
 // -platform still outranks the measurement, and the measurement outranks the
 // device string.
 func TestCollect_PlatformPrecedence(t *testing.T) {

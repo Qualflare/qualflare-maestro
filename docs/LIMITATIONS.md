@@ -48,6 +48,11 @@
   `R5CT30ABCDE` — so there is nothing to detect. A real iPhone is the same shape of problem: its
   device string carries a bare version number rather than `iOS`, and only lands on `ios` because
   that is the fallback.
+- **An Android run's `os` is `Android`, with no version.** Maestro reads the Android version but
+  writes it nowhere the reporter can read, and its device attribute is the AVD name or the adb
+  serial, which is no OS. When the platform is not detected (the case above, without
+  `-platform android`), `os` is `unknown` rather than the AVD name or serial. Suite names and case
+  ids on a multi-device run still carry each device's name: they are history keys.
 - **Android is measured on the 2.10 bundle layout only.** `test/captures/maestro-2.10.0-android14/`
   is a real API 34 emulator run; the flows, steps, screenshots and layout match iOS. Android on
   2.6.x, and any physical device, remain uncaptured.

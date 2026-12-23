@@ -159,7 +159,7 @@ the Go types. Durations are integer **nanoseconds**. Statuses come from
 |---|---|
 | `framework` | `maestro` |
 | `platform` | `-platform` if given; else from `device`: contains `iOS` → `ios`, `Android` or `emulator` → `android`, a browser name → `web`; else the fallback below |
-| `os` | the `device` string minus its trailing ` - <UDID>`, e.g. `iPhone 17 - iOS 26.5` |
+| `os` | `Android` when the platform is android (QF-136: the Android `device` is an AVD name or adb serial); otherwise the `device` string minus its trailing ` - <UDID>`, e.g. `iPhone 17 - iOS 26.5`, or `unknown` when the platform fell back to `ios` over a device string with no ` - ` |
 | `metadata` | `version` (binary), `timestamp`, `cliName: "qualflare-maestro"`, `runId` |
 | branch / commit / CI fields | `qualflare-go`'s `internal/gitdetect` and `internal/cidetect` |
 
