@@ -9,7 +9,36 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the run before it. Runs on main have a group each, so
+# every commit there is tested.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # false only for a pull request that changes nothing but documentation. The diff is a
+      # command of its own, so a failure fails this job instead of skipping the simulators.
+      - id: diff
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            changed=$(git diff --no-renames --name-only "origin/$BASE...HEAD")
+            others=$(printf '%s\n' "$changed" | grep -vE '^([^/]+\.md|docs/.*|LICENSE)$' || true)
+            if [ -n "$changed" ] && [ -z "$others" ]; then code=false; fi
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   unit:
     name: Lint, vet, unit test
     runs-on: ubuntu-latest
@@ -108,7 +137,9 @@ jobs:
 
   maestro:
     name: Real Maestro ${{ matrix.maestro }} on an iOS simulator
-    needs: unit
+    needs: [unit, changes]
+    # Documentation can't change what these jobs test. They still run for every push to main.
+    if: needs.changes.outputs.code == 'true'
     runs-on: macos-15
     timeout-minutes: 60
     strategy:
