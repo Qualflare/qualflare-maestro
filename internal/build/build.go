@@ -238,7 +238,10 @@ func (b *builder) platform(device string) string {
 	if p := detectPlatform(device); p != "" {
 		return p
 	}
-	b.warn("could not tell the platform from the device %q, and maestro's debug output did not say; reporting %q, pass -platform to set it", device, FallbackPlatform)
+	// The device text stays out of the warning: it goes to CI logs, and on Android
+	// it is an AVD name, a phone's serial or an IP:port, which Maestro itself
+	// writes only to maestro.log on a folder run.
+	b.warn("could not tell the platform from maestro's device name or its debug output; reporting %q, pass -platform to set it", FallbackPlatform)
 	return FallbackPlatform
 }
 

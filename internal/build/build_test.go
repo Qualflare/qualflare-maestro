@@ -457,6 +457,25 @@ func TestCollect_Platform(t *testing.T) {
 	}
 }
 
+// The fallback warning goes to the console, so to CI logs, which are public for
+// open-source projects. On a folder run Maestro writes the device only to
+// maestro.log, so on such a run naming it here would be the one place a phone's
+// serial or a LAN IP:port reached the log. The advice, pass -platform, doesn't need it.
+func TestCollect_FallbackWarningLeavesOutTheDevice(t *testing.T) {
+	for _, device := range []string{"R5CT30ABCDE", "192.168.1.20:5555"} {
+		in := load(t, android)
+		in.Debug.Platform = "" // the 2.6.x flat layout writes no manifest
+		in.JUnit.Suites[0].Device = device
+		out := Collect(in)
+		if out.Report.Platform != FallbackPlatform || countContaining(out.Warnings, "-platform") != 1 {
+			t.Errorf("%s: platform %q, warnings %v", device, out.Report.Platform, out.Warnings)
+		}
+		if n := countContaining(out.Warnings, device); n != 0 {
+			t.Errorf("%s: %d warning(s) name the device: %v", device, n, out.Warnings)
+		}
+	}
+}
+
 func TestDetectPlatform(t *testing.T) {
 	for device, want := range map[string]string{
 		"iPhone 17 - iOS 26.5 - 089E029C":      "ios",
