@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Android runs reported the device's AVD name or adb serial as the launch's `os`: an emulator that
+  Maestro reached over TCP uploaded `os: localhost:5555`, and a phone uploaded its serial. Maestro
+  writes the Android version nowhere the reporter reads, so an Android run now reports `os: Android`.
+  iOS (`iPhone 17 - iOS 26.5`) and web are unchanged, and so are suite names and case ids on
+  multi-device runs, which still carry each device's name.
+
 ## [0.1.1] - 2026-09-20
 
 ### Fixed

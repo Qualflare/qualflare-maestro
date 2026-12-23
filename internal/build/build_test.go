@@ -581,6 +581,50 @@ func TestCollect_AndroidRunReportsAndroid(t *testing.T) {
 	}
 }
 
+// On Android, Maestro's device attribute is the AVD name or the adb serial
+// (avdName ?: connection.serial), never an OS, and Maestro writes the Android
+// version nowhere we can read. A run on an emulator Maestro reached over TCP
+// uploaded os "localhost:5555" (QF-136). The launch's os says Android instead,
+// and a single-device report carries the serial nowhere.
+func TestCollect_AndroidOSIsAndroidNotTheDeviceName(t *testing.T) {
+	for _, device := range []string{"qualflare_probe_api34", "localhost:5555", "emulator-5554", "R5CT30ABCDE", "192.168.1.20:5555"} {
+		in := load(t, android)
+		in.JUnit.Suites[0].Device = device
+		c := Collect(in).Report
+		if c.OS != "Android" {
+			t.Errorf("device %q: os = %q, want Android", device, c.OS)
+		}
+		data, err := json.Marshal(c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(data), device) {
+			t.Errorf("device %q: the report still carries it", device)
+		}
+	}
+}
+
+// Suite names and case ids are history keys: on a multi-device Android run they
+// keep the device name, exactly as before the launch's os became "Android".
+func TestCollect_AndroidMultiDeviceKeepsItsIDsAndNames(t *testing.T) {
+	in := load(t, android)
+	first := in.JUnit.Suites[0]
+	first.Device = "Pixel_7_API_34"
+	second := in.JUnit.Suites[0]
+	second.Device = "Pixel_9_API_36"
+	in.JUnit.Suites = []junit.Suite{first, second}
+	c := Collect(in).Report
+	if c.OS != "Android" {
+		t.Errorf("os = %q, want Android", c.OS)
+	}
+	if want := "Test Suite (Pixel_9_API_36)"; c.Suites[1].Name != want {
+		t.Errorf("suite name = %q, want %q", c.Suites[1].Name, want)
+	}
+	if id := c.Suites[1].Cases[0].ID; !strings.HasSuffix(id, "@Pixel_9_API_36") {
+		t.Errorf("id = %q, want the device suffix @Pixel_9_API_36", id)
+	}
+}
+
 // -platform still outranks the measurement, and the measurement outranks the
 // device string.
 func TestCollect_PlatformPrecedence(t *testing.T) {

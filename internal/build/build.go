@@ -112,10 +112,11 @@ func (b *builder) collect() {
 	if in.JUnit != nil && len(in.JUnit.Suites) > 0 {
 		device = in.JUnit.Suites[0].Device
 	}
+	platform := b.platform(device)
 	c := wire.Collect{
 		Framework:     Framework,
-		Platform:      b.platform(device),
-		OS:            osFromDevice(device),
+		Platform:      platform,
+		OS:            launchOS(platform, device),
 		Environment:   in.Cfg.Environment,
 		Language:      in.Cfg.Language,
 		Metadata:      wire.Metadata{Version: in.Version, Timestamp: in.Now.UTC().Format(time.RFC3339), CLIName: CLIName, RunID: in.Cfg.RunID},
@@ -252,6 +253,19 @@ func detectPlatform(device string) string {
 		return "web"
 	}
 	return ""
+}
+
+// launchOS is the launch's os. On Android, Maestro's device attribute is the AVD
+// name or the adb serial (a phone's serial, "emulator-5554", "localhost:5555"),
+// never an OS, and Maestro writes the Android version nowhere the reporter reads,
+// so an Android run says "Android". iOS and web keep the device's own text.
+// Only the launch's os: suite names and case ids keep osFromDevice, whose values
+// are history keys.
+func launchOS(platform, device string) string {
+	if platform == "android" {
+		return "Android"
+	}
+	return osFromDevice(device)
 }
 
 // osFromDevice drops the trailing " - <UDID>" from "iPhone 17 - iOS 26.5 - <UDID>".
