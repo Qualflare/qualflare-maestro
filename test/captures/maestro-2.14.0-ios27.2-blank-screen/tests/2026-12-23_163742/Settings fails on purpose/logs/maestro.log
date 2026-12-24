@@ -1,0 +1,13 @@
+16:38:41.540 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:38:41.603 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:38:41.609 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:38:41.660 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:38:41.660 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.apple.Preferences" RUNNING
+16:38:43.258 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.apple.Preferences
+16:38:43.258 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.apple.Preferences app during launch
+16:38:44.500 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.apple.Preferences" COMPLETED
+16:38:44.500 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "This Text Does Not Exist 12345" is visible RUNNING
+16:39:01.889 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "This Text Does Not Exist 12345" is visible
+16:39:02.155 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+16:39:02.161 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+16:39:02.390 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "This Text Does Not Exist 12345" is visible FAILED

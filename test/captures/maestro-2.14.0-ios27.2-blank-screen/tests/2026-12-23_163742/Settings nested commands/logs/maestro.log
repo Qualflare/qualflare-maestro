@@ -1,0 +1,23 @@
+16:38:06.709 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+16:38:06.714 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+16:38:06.717 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+16:38:06.717 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+16:38:06.717 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.apple.Preferences" RUNNING
+16:38:13.773 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.apple.Preferences
+16:38:13.774 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.apple.Preferences app during launch
+16:38:15.368 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.apple.Preferences" COMPLETED
+16:38:15.369 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Repeat 2 times RUNNING
+16:38:15.372 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${LABEL}" is visible RUNNING
+16:38:27.046 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${LABEL}" is visible COMPLETED
+16:38:27.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Assert that "${LABEL}" is visible PENDING
+16:38:27.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${LABEL}" is visible RUNNING
+16:38:27.796 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${LABEL}" is visible COMPLETED
+16:38:27.797 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Repeat 2 times COMPLETED
+16:38:27.797 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 1 times RUNNING
+16:38:27.808 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${LABEL}" is visible RUNNING
+16:38:28.400 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${LABEL}" is visible COMPLETED
+16:38:28.400 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 1 times COMPLETED
+16:38:28.400 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow RUNNING
+16:38:28.401 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${LABEL}" is visible RUNNING
+16:38:29.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${LABEL}" is visible COMPLETED
+16:38:29.021 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow COMPLETED

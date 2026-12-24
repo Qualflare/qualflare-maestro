@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="iPhone 17 - iOS 27.2 - 00000000-0000-0000-0000-000000000000" tests="3" failures="1" time="53.18" timestamp="2026-12-23T16:36:43">
+    <testcase id="Settings nested commands" name="Settings nested commands" classname="Settings nested commands" file=".maestro/settings-nested.yaml" time="22.025" timestamp="2026-12-23T16:36:43" status="SUCCESS">
+      <properties>
+        <property name="tags" value="probe"/>
+      </properties>
+    </testcase>
+    <testcase id="Settings fails on purpose" name="Settings fails on purpose" classname="Settings fails on purpose" file=".maestro/settings-fails.yaml" time="20.882" timestamp="2026-12-23T16:37:05" status="ERROR">
+      <properties>
+        <property name="tags" value="probe"/>
+      </properties>
+      <failure>Assertion is false: "This Text Does Not Exist 12345" is visible</failure>
+    </testcase>
+    <testcase id="Settings opens" name="Settings opens" classname="Settings opens" file=".maestro/settings-opens.yaml" time="10.254" timestamp="2026-12-23T16:37:26" status="SUCCESS">
+      <properties>
+        <property name="qualflare.priority" value="high"/>
+        <property name="qualflare.link.issue" value="https://example.com/QF-1"/>
+        <property name="team" value="mobile"/>
+        <property name="tags" value="smoke, probe"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>
