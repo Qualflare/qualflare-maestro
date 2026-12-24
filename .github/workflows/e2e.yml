@@ -81,7 +81,7 @@ jobs:
           npm install -g @qualflare/cli
           qf version
 
-      - name: Record the project's run count before uploading
+      - name: Record the project's newest public launch before uploading
         id: runs_before
         run: echo "count=$(python3 e2e/assert-launch-landed.py qualflare-maestro --print)" >> "$GITHUB_OUTPUT"
 
